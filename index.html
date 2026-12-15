@@ -700,6 +700,9 @@
       max-height: 100%;
       object-fit: contain;
       border: 2px solid rgba(246, 242, 234, 0.25);
+      -webkit-touch-callout: default;
+      -webkit-user-select: auto;
+      user-select: auto;
     }
     .lb-bottom {
       display: flex;
@@ -1015,9 +1018,10 @@
       <span id="lb-sub"></span>
       <div class="lb-nav-row">
         <button type="button" class="lb-nav-btn" onclick="stepLightbox(-1)">← Ảnh trước</button>
-        <a id="lb-download" class="lb-nav-btn primary" href="#" download>Tải ảnh về máy</a>
+        <button type="button" id="lb-download" class="lb-nav-btn primary" onclick="saveCurrentPhoto()">Lưu ảnh về máy</button>
         <button type="button" class="lb-nav-btn" onclick="stepLightbox(1)">Ảnh sau →</button>
       </div>
+      <span style="font-size:11px; color:rgba(246,242,234,0.62);">iPhone: bấm Lưu ảnh rồi chọn "Lưu hình ảnh" (hoặc chạm giữ vào ảnh) · Android: tải thẳng về máy</span>
     </div>
   </div>
 
@@ -1098,9 +1102,41 @@
       document.getElementById('lb-img').alt = p.title;
       document.getElementById('lb-title').textContent = p.title;
       document.getElementById('lb-sub').textContent = p.sub;
-      const dl = document.getElementById('lb-download');
-      dl.href = p.src;
-      dl.download = p.filename;
+    }
+
+    async function saveCurrentPhoto() {
+      const p = filteredPhotos[currentLbIndex];
+      if (!p) return;
+      try {
+        const res = await fetch(p.src);
+        const blob = await res.blob();
+        const file = new File([blob], p.filename, { type: 'image/jpeg' });
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+        // Tier 1: On iPhone/iPad (Safari), open native Share Sheet so user taps "Lưu hình ảnh" straight into Photos app
+        if (isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: p.title });
+            showToast('Chọn "Lưu hình ảnh" để lưu thẳng vào Thư viện Ảnh nhé!');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        // Tier 2: Android Chrome & Desktop — reliable Blob URL download
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = p.filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+        showToast(isIOS ? 'Đã tải về mục Tệp (Tải về) — hoặc chạm giữ vào ảnh để lưu vào Ảnh!' : 'Đang tải ảnh về máy của bạn!');
+      } catch (e) {
+        showToast('Hãy chạm giữ trực tiếp vào tấm ảnh để chọn Lưu ảnh nhé!');
+      }
     }
 
     function stepLightbox(dir) {
