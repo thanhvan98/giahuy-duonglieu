@@ -822,34 +822,94 @@
     .ms-text strong { display: block; font-size: 13.5px; color: var(--ink); }
     .ms-text span { font-size: 12px; color: var(--ink-muted); }
 
-    .shelf-box { margin: 20px 0 8px; }
-    .shelf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
-    .shelf-card {
-      background: var(--paper-card); border: 1.5px solid var(--ink);
-      padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    .shelf-box {
+      margin: 22px 0 20px;
+      padding: 20px 14px 16px;
+      background: #FAF6EC;
+      border-top: 1px solid rgba(22,21,19,0.16);
+      border-bottom: 1px solid rgba(22,21,19,0.16);
     }
-    .shelf-card.upcoming {
-      border: 1.5px dashed rgba(22,21,19,0.35); opacity: 0.72;
+    .shelf-head-center { text-align: center; margin-bottom: 16px; }
+    .shelf-head-center h3 {
+      font-family: var(--serif); font-size: 22px; font-weight: 700;
+      letter-spacing: 0.04em; margin: 0 0 6px; color: var(--ink); text-transform: uppercase;
     }
-    .shelf-thumb {
-      width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 20%;
-      background: #EAE3D5; display: block;
+    .shelf-ornament { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .shelf-ornament span { height: 1px; width: 42px; background: rgba(22,21,19,0.25); }
+    .shelf-grid-2 {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
     }
-    .shelf-placeholder {
-      width: 100%; aspect-ratio: 4/3; background: rgba(22,21,19,0.04);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 8px; font-size: 11.5px; color: var(--ink-muted);
-      border: 1px dashed rgba(22,21,19,0.2);
+    .shelf-issue-card {
+      background: #FFFDF8;
+      border: 1.5px solid var(--ink);
+      outline: 1px solid rgba(22,21,19,0.28);
+      outline-offset: -5px;
+      border-radius: 10px;
+      padding: 14px 10px 12px;
+      text-align: center;
+      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center;
+      box-shadow: 0 3px 10px rgba(22,21,19,0.06);
+      transition: transform 0.16s ease;
     }
-    .shelf-tag {
-      display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; padding: 3px 7px; border-radius: 3px; width: fit-content;
+    .shelf-issue-card:active { transform: scale(0.98); }
+    .shelf-issue-card.muted {
+      background: #F7F3EA;
+      border: 1.5px solid rgba(22,21,19,0.2);
+      outline: 1px solid rgba(22,21,19,0.1);
+      outline-offset: -5px;
+      box-shadow: none;
+    }
+    .issue-num {
+      font-family: var(--serif); font-size: 14.5px; font-weight: 700;
+      color: var(--ink); line-height: 1.2; text-transform: uppercase;
+    }
+    .issue-sub {
+      font-family: var(--serif); font-size: 13px; font-weight: 700;
+      color: var(--ink); line-height: 1.25; margin-top: 2px; text-transform: uppercase;
+    }
+    .issue-status {
+      font-size: 11.5px; font-weight: 700; color: var(--crimson);
+      margin: 4px 0 10px;
+    }
+    .shelf-issue-card.muted .issue-num,
+    .shelf-issue-card.muted .issue-sub { color: #766D62; }
+    .shelf-issue-card.muted .issue-sub { font-size: 12px; }
+    .shelf-issue-card.muted .issue-status { color: #8A8175; font-weight: 600; }
+    .issue-media {
+      position: relative; width: 100%; aspect-ratio: 1 / 1;
+      border-radius: 8px; overflow: hidden;
+      background: #EAE4D7;
+    }
+    .issue-media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block;
+    }
+    .issue-pill-red {
+      position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
       background: var(--crimson); color: #FFFDF8;
+      font-size: 10.5px; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+      white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.22);
     }
-    .shelf-card.upcoming .shelf-tag { background: rgba(22,21,19,0.12); color: var(--ink-soft); }
-    .shelf-name { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.25; }
-    .shelf-date { font-size: 11.5px; color: var(--ink-muted); }
-
+    .issue-pill-muted {
+      position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+      background: rgba(255,253,248,0.88); color: #6E665C;
+      border: 1px solid rgba(22,21,19,0.12);
+      font-size: 10px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .shelf-note-bar {
+      margin-top: 16px; padding: 10px 8px;
+      border-top: 1px solid rgba(22,21,19,0.14);
+      border-bottom: 1px solid rgba(22,21,19,0.14);
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      font-size: 12px; line-height: 1.45; color: var(--ink-soft);
+    }
+    .shelf-note-bar b { color: var(--crimson); font-weight: 600; }
+    .shelf-foot-tag {
+      text-align: center; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted);
+      margin-top: 10px;
+    }
     .confetti-canvas {
       position: fixed; inset: 0; width: 100%; height: 100%;
       pointer-events: none; z-index: 9999;
@@ -987,37 +1047,46 @@
     }
     .teaser-modal.open { display: flex; }
     .teaser-card {
-      width: 100%; max-width: 390px;
-      background: #FAF6EC; border: 2px solid var(--ink);
-      box-shadow: inset 0 0 0 5px #FAF6EC, inset 0 0 0 6px rgba(22,21,19,0.22), 0 18px 40px rgba(0,0,0,0.35);
-      padding: 26px 22px 22px; text-align: center; position: relative;
+      width: 100%; max-width: 360px;
+      background: #FAF6EC; border: 1.5px solid var(--ink);
+      outline: 1px solid rgba(22,21,19,0.32); outline-offset: -7px;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.38);
+      padding: 28px 24px 26px; text-align: center; position: relative;
       animation: popIn 0.22s ease;
     }
     @keyframes popIn {
       from { opacity: 0; transform: scale(0.94); }
       to { opacity: 1; transform: scale(1); }
     }
-    .teaser-seal { width: 54px; height: 54px; margin: 0 auto 10px; display: block; }
-    .teaser-badge {
-      display: inline-block; background: var(--crimson); color: #FFFDF8;
-      font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-      padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
-    }
+    .teaser-seal { width: 58px; height: 58px; margin: 0 auto 12px; display: block; filter: drop-shadow(0 3px 6px rgba(111,16,16,0.28)); }
     .teaser-card h3 {
-      font-family: var(--serif); font-size: 22px; line-height: 1.2;
-      margin: 0 0 10px; color: var(--ink);
+      font-family: var(--serif); font-size: 21px; font-weight: 800; line-height: 1.24;
+      letter-spacing: 0.02em; text-transform: uppercase;
+      margin: 0 0 12px; color: var(--ink);
+    }
+    .teaser-diamond {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin: 0 auto 14px; width: 140px;
+    }
+    .teaser-diamond span { height: 1px; flex: 1; background: rgba(22,21,19,0.28); }
+    .teaser-diamond i {
+      width: 7px; height: 7px; background: var(--ink); transform: rotate(45deg); display: block;
     }
     .teaser-card p {
-      font-size: 13.5px; line-height: 1.65; color: var(--ink-soft);
-      margin: 0 0 18px;
+      font-size: 13.5px; line-height: 1.62; color: var(--ink-soft);
+      margin: 0 0 20px;
     }
-    .teaser-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-    .teaser-btn-close {
-      background: transparent; color: var(--ink); border: 1.5px solid var(--ink);
-      padding: 10px 16px; font-size: 12px; font-weight: 700;
+    .teaser-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .teaser-btn-main {
+      background: var(--ink); color: #FFFDF8; border: 1.5px solid var(--ink);
+      padding: 11px 18px; font-family: var(--sans); font-size: 11.5px; font-weight: 700;
       letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
     }
-
+    .teaser-btn-sub {
+      background: transparent; color: var(--ink); border: 1.5px solid var(--ink);
+      padding: 11px 18px; font-family: var(--sans); font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -1203,28 +1272,53 @@
 
       <!-- Tủ Báo Gia Đình -->
       <div class="shelf-box">
-        <div class="milestone-title" style="margin-bottom:4px;">Tủ Báo Gia Đình · Ấn Bản Đặc Biệt</div>
-        <div class="shelf-grid">
-          <div class="shelf-card" onclick="document.getElementById('trang-nhat').scrollIntoView({behavior:'smooth'})">
-            <img id="shelf-photo-1" class="shelf-thumb" alt="Số 01 Đính Hôn" />
-            <span class="shelf-tag">Đang xem</span>
-            <div class="shelf-name">Số 01 · Lễ Đính Hôn</div>
-            <div class="shelf-date">29.11.2026 · 34 khoảnh khắc</div>
-          </div>
-          <div class="shelf-card upcoming" onclick="openTeaserModal()">
-            <div class="shelf-placeholder">
-              <svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="margin-bottom:6px;" aria-hidden="true">
-                <circle cx="18" cy="18" r="15" fill="#9E1B1B" fill-opacity="0.14" stroke="#9E1B1B" stroke-width="1.5"/>
-                <path d="M18 23.5C18 23.5 12 19.5 12 15.5C12 13.6 13.5 12 15.4 12C16.6 12 17.6 12.6 18 13.5C18.4 12.6 19.4 12 20.6 12C22.5 12 24 13.6 24 15.5C24 19.5 18 23.5 18 23.5Z" fill="#9E1B1B"/>
-              </svg>
-              <strong style="color:var(--crimson);font-size:10.5px;letter-spacing:0.1em;">CÒN TIẾP · SẮP PHÁT HÀNH</strong>
-              <span style="margin-top:3px;">Bấm để xem trước →</span>
-            </div>
-            <span class="shelf-tag" style="background:var(--crimson);color:#FFFDF8;">Hẹn 27.12.2026</span>
-            <div class="shelf-name">Số 02 · Happy Ending</div>
-            <div class="shelf-date">Clip Highlight &amp; Hộp Thời Gian</div>
+        <div class="shelf-head-center">
+          <h3>Tủ Báo Gia Đình</h3>
+          <div class="shelf-ornament" aria-hidden="true">
+            <span></span>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none">
+              <path d="M12 2C9.5 2 8 4 8 6C8 8.5 10.5 9.5 12 10C13.5 9.5 16 8.5 16 6C16 4 14.5 2 12 2Z" stroke="#766D62" stroke-width="1"/>
+              <path d="M2 6C5 6 6.5 4.5 8 6M22 6C19 6 17.5 4.5 16 6" stroke="#766D62" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+            <span></span>
           </div>
         </div>
+
+        <div class="shelf-grid-2">
+          <div class="shelf-issue-card" onclick="document.getElementById('trang-nhat').scrollIntoView({behavior:'smooth'})">
+            <div class="issue-num">Số 01</div>
+            <div class="issue-sub">· Đính Hôn ·</div>
+            <div class="issue-status">Đang mở</div>
+            <div class="issue-media">
+              <img id="shelf-photo-1" alt="Số 01 Đính Hôn" />
+              <span class="issue-pill-red">Đang mở</span>
+            </div>
+          </div>
+
+          <div class="shelf-issue-card muted" onclick="openTeaserModal()">
+            <div class="issue-num">Số 02</div>
+            <div class="issue-sub">· Happy Ending ·</div>
+            <div class="issue-status">Hẹn 27.12.2026</div>
+            <div class="issue-media">
+              <img src="data:image/jpeg;base64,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" alt="Số 02 Happy Ending" style="width:100%;height:100%;object-fit:cover;display:block;" />
+              <span class="issue-pill-muted">Hẹn 27.12.2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="shelf-note-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#48423B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <div>
+            Đồng hồ tự động chuyển sang<br>
+            <b>Đếm Ngày Chung Đôi</b> sau <b>27.12.2026</b>
+          </div>
+        </div>
+        <div class="shelf-foot-tag">Tập 01 · Báo Gia Đình</div>
       </div>
 
       <!-- Sổ Lưu Bút Kiểu 4 (Mẫu B): Chia Cột Báo Giấy -->
@@ -1361,21 +1455,29 @@
     </div>
   </div>
 
-  <div id="teaser-modal" class="teaser-modal" role="dialog" aria-modal="true" aria-label="Ấn Bản Số 02 Sắp Phát Hành" onclick="if(event.target===this) closeTeaserModal()">
+  <div id="teaser-modal" class="teaser-modal" role="dialog" aria-modal="true" aria-label="Ấn Bản Số 02 Đang Chuẩn Bị Lên Sóng" onclick="if(event.target===this) closeTeaserModal()">
     <div class="teaser-card">
-      <svg class="teaser-seal" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="32" cy="32" r="28" fill="#9E1B1B"/>
-        <circle cx="32" cy="32" r="22" stroke="#F6E3B4" stroke-width="1.2" stroke-opacity="0.65"/>
-        <path d="M32 41C32 41 21 33.8 21 26.8C21 23.5 23.6 21 26.8 21C28.9 21 30.8 22.1 32 23.8C33.2 22.1 35.1 21 37.2 21C40.4 21 43 23.5 43 26.8C43 33.8 32 41 32 41Z" fill="#FFFDF8"/>
+      <svg class="teaser-seal" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#C83E3E"/>
+            <stop offset="55%" stop-color="#9E1B1B"/>
+            <stop offset="100%" stop-color="#5E0C0C"/>
+          </radialGradient>
+        </defs>
+        <path d="M40 6C46 5 51 8 56 10C62 12 68 16 70 22C73 28 75 34 73 41C74 48 71 54 67 60C63 66 57 71 50 72C43 74 36 74 29 72C22 70 16 65 12 59C8 53 6 46 8 39C7 32 9 25 14 19C18 13 25 9 32 7C35 6 37 6 40 6Z" fill="url(#waxGrad)"/>
+        <circle cx="40" cy="40" r="23" stroke="#5E0C0C" stroke-width="1.6" stroke-opacity="0.55" fill="#8C1414"/>
+        <circle cx="40" cy="40" r="21" stroke="#E5A9A9" stroke-width="0.9" stroke-opacity="0.35"/>
+        <path d="M40 50C40 50 28 42.2 28 34.8C28 31.2 30.8 28.5 34.3 28.5C36.6 28.5 38.6 29.7 40 31.6C41.4 29.7 43.4 28.5 45.7 28.5C49.2 28.5 52 31.2 52 34.8C52 42.2 40 50 40 50Z" fill="#680E0E" fill-opacity="0.65" stroke="#E5A9A9" stroke-width="0.8" stroke-opacity="0.4"/>
       </svg>
-      <div class="teaser-badge">Sắp Phát Hành · 27.12.2026</div>
-      <h3>Ấn Bản Số 02<br>Happy Ending</h3>
+      <h3>Ấn Bản Số 02<br>Sắp Phát Hành</h3>
+      <div class="teaser-diamond" aria-hidden="true"><span></span><i></i><span></span></div>
       <p>
-        Bộ ảnh Lễ Tân Hôn, Clip Highlight kèm nhạc giao hưởng sang trọng, Xã Luận của <b>Anh Hai</b> và <b>Hộp Thời Gian</b> mở khóa năm 2027 đang chờ ngày lên sóng. Cô chú &amp; bạn bè hãy lưu link để đón xem trọn vẹn nhé!
+        Hẹn cô chú &amp; bạn bè quay lại sau ngày <b>27.12.2026</b> để xem trọn bộ Clip Highlight, Album Lễ Tân Hôn, Xã Luận của <b>Anh Hai</b> &amp; <b>Hộp Thời Gian</b> mở khóa năm 2027!
       </p>
       <div class="teaser-actions">
-        <button type="button" class="btn-ink" style="padding:10px 16px;" onclick="downloadCalendar(); closeTeaserModal();">Lưu Lịch 27.12</button>
-        <button type="button" class="teaser-btn-close" onclick="closeTeaserModal()">Đã Rõ</button>
+        <button type="button" class="teaser-btn-main" onclick="downloadCalendar(); closeTeaserModal();">Lưu Lịch 27.12</button>
+        <button type="button" class="teaser-btn-sub" onclick="closeTeaserModal()">Đã Rõ</button>
       </div>
     </div>
   </div>
