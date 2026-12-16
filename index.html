@@ -1087,6 +1087,56 @@
       padding: 11px 18px; font-family: var(--sans); font-size: 11.5px; font-weight: 700;
       letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
     }
+
+    /* === KHO ẢNH GỐC ĐẦY ĐỦ (GOOGLE PHOTOS) === */
+    .archive-box {
+      margin-top: 26px;
+      padding: 24px 16px 20px;
+      background: #FAF6EC;
+      border: 1.5px solid var(--ink);
+      outline: 1px solid rgba(22,21,19,0.32);
+      outline-offset: -5px;
+      text-align: center;
+    }
+    .archive-box h3 {
+      font-family: var(--serif); font-size: clamp(22px, 6vw, 27px); font-weight: 800;
+      line-height: 1.12; letter-spacing: 0.03em; text-transform: uppercase;
+      margin: 0 0 8px; color: var(--ink);
+    }
+    .archive-sub {
+      font-size: 13px; line-height: 1.5; color: var(--ink-soft);
+      margin: 0 auto 14px; max-width: 310px;
+    }
+    .archive-rule {
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid rgba(22,21,19,0.45);
+      height: 4px; margin: 0 0 16px;
+    }
+    .archive-list { display: flex; flex-direction: column; gap: 12px; }
+    .archive-item {
+      display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: center;
+      text-align: left; text-decoration: none;
+      background: #FFFDF8; border: 1px solid rgba(22,21,19,0.28);
+      border-radius: 8px; padding: 11px 12px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .archive-item:active { transform: scale(0.985); }
+    .archive-thumb {
+      width: 74px; height: 74px; border-radius: 6px;
+      object-fit: cover; object-position: 50% 20%;
+      border: 1px solid rgba(22,21,19,0.14); display: block;
+    }
+    .archive-title {
+      font-family: var(--sans); font-size: 13px; font-weight: 800;
+      line-height: 1.35; letter-spacing: 0.02em; color: var(--ink);
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .archive-pill {
+      display: inline-block; background: var(--crimson); color: #FFFDF8;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em;
+      padding: 5px 14px; border-radius: 999px;
+    }
+
   </style>
 </head>
 <body>
@@ -1234,6 +1284,22 @@
       </div>
 
       <div id="gallery-grid" class="lookbook-grid"></div>
+
+      <!-- Kho Ảnh Gốc Đầy Đủ (Google Photos) -->
+      <div class="archive-box">
+        <h3>Kho Ảnh Gốc<br>Đầy Đủ</h3>
+        <p class="archive-sub">Xem &amp; tải ảnh chất lượng gốc · Không cần đăng nhập</p>
+        <div class="archive-rule" aria-hidden="true"></div>
+        <div class="archive-list">
+          <a class="archive-item" href="https://photos.app.goo.gl/BN39Fq4jG5MsZ8js7" target="_blank" rel="noopener noreferrer">
+            <img id="archive-thumb-1" class="archive-thumb" alt="Kho Ảnh Lễ Đính Hôn 29.11.2026" />
+            <div>
+              <div class="archive-title">01 · Kho Ảnh Lễ Đính Hôn · 29.11.2026</div>
+              <span class="archive-pill">Mở Album →</span>
+            </div>
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- 04. LỜI TRI ÂN, LƯU BÚT & VÉ KỶ NIỆM -->
@@ -1728,9 +1794,11 @@
           <div class="ms-text"><strong>${m.title}</strong><span>${m.sub}</span></div>
         </li>`;
       }).join('');
-      const shelfImg = document.getElementById('shelf-photo-1');
-      if (shelfImg && typeof PHOTOS !== 'undefined' && PHOTOS.length > 0) {
-        shelfImg.src = PHOTOS[0].src;
+      if (typeof PHOTOS !== 'undefined' && PHOTOS.length > 0) {
+        const shelfImg = document.getElementById('shelf-photo-1');
+        if (shelfImg) shelfImg.src = PHOTOS[0].src;
+        const archImg = document.getElementById('archive-thumb-1');
+        if (archImg) archImg.src = PHOTOS[0].src;
       }
     }
 
