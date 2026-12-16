@@ -856,61 +856,96 @@
     }
 
 
-    /* === KIỂU 4: SỔ BÚT TÍCH CỔ ĐIỂN (MUSEUM EDITION) === */
+    /* === KIỂU 4 (MẪU B): SỔ BÚT TÍCH CHIA CỘT BÁO GIẤY === */
     .guestbook.folio-book {
       background: #FAF6EC;
       border: 1.5px solid var(--ink);
-      padding: 24px 18px 20px;
-      box-shadow: inset 0 0 0 4px #FAF6EC, inset 0 0 0 5px rgba(22,21,19,0.16);
+      padding: 20px 18px 22px;
       position: relative;
+    }
+    .folio-top-rule {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      height: 5px;
+      margin-bottom: 14px;
     }
     .folio-top {
-      display: flex; align-items: center; justify-content: center;
-      gap: 10px; padding-bottom: 14px; margin-bottom: 16px;
-      border-bottom: 1.5px solid rgba(22,21,19,0.22);
-      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1px 96px;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
     }
-    .folio-top-titles { text-align: center; }
+    .folio-top-titles { text-align: left; }
     .folio-top-titles h3 {
-      font-family: var(--serif); font-size: 27px; font-weight: 700;
-      line-height: 1.08; letter-spacing: 0.03em; margin: 0; color: var(--ink);
+      font-family: var(--serif); font-size: clamp(23px, 6.2vw, 28px); font-weight: 800;
+      line-height: 1.06; letter-spacing: 0.01em; margin: 0; color: var(--ink);
       text-transform: uppercase;
     }
     .folio-top-titles span {
-      display: block; font-size: 10.5px; letter-spacing: 0.16em;
+      display: block; font-size: 10.5px; letter-spacing: 0.14em;
       text-transform: uppercase; color: var(--crimson); font-weight: 700; margin-top: 6px;
     }
+    .folio-vsep {
+      width: 1px; height: 64px; background: rgba(22,21,19,0.22);
+    }
+    .folio-quill-box {
+      display: flex; align-items: center; justify-content: center;
+    }
     .quill-hero {
-      width: 68px; height: 68px; flex-shrink: 0; margin-left: -4px;
-      filter: drop-shadow(0 3px 5px rgba(158,27,27,0.18));
+      width: 72px; height: 72px;
+      filter: drop-shadow(0 3px 5px rgba(158,27,27,0.16));
+    }
+    .folio-subbar {
+      text-align: center;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--ink-soft);
+      border-top: 1px solid rgba(22,21,19,0.28);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 6px 0;
+      margin-bottom: 16px;
     }
     .folio-form {
-      display: flex; flex-direction: column; gap: 8px;
-      padding-bottom: 16px; margin-bottom: 6px;
-      border-bottom: 1px dashed rgba(22,21,19,0.22);
+      display: flex; flex-direction: column; gap: 10px;
+      padding-bottom: 18px; margin-bottom: 8px;
+      border-bottom: 1px solid rgba(22,21,19,0.18);
     }
-    .folio-form .gb-input {
-      background: rgba(255,253,248,0.85); border: 1px solid rgba(22,21,19,0.25);
-      padding: 10px 12px; font-size: 14px; border-radius: 2px;
+    .folio-label {
+      display: block; font-size: 12px; font-weight: 700; color: var(--ink);
+      margin-bottom: 4px;
     }
-    .folio-ledger {
-      padding: 6px 2px 4px;
+    .folio-form .gb-input,
+    .folio-form .gb-textarea {
+      width: 100%;
+      background: #FFFDF8; border: 1px solid rgba(22,21,19,0.24);
+      padding: 10px 12px; font-size: 14px; font-family: var(--sans);
+      color: var(--ink); border-radius: 4px;
     }
-    .folio-entry {
-      padding: 10px 4px 12px;
+    .folio-form .gb-textarea { resize: vertical; min-height: 78px; line-height: 1.45; }
+    .btn-crimson {
+      width: 100%; background: var(--crimson); color: #FFFDF8; border: none;
+      padding: 12px 16px; border-radius: 4px; cursor: pointer;
+      font-family: var(--sans); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
     }
+    .btn-crimson:active { opacity: 0.9; }
+    .folio-list-head {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ink-soft);
+      margin: 10px 0 4px;
+    }
+    .folio-ledger { padding: 2px 2px 4px; }
+    .folio-entry { padding: 10px 4px 12px; }
     .folio-msg {
       font-family: 'Dancing Script', 'Playfair Display', cursive;
       font-size: 21px; font-weight: 600; line-height: 34px;
-      color: #1D1A16; margin: 0;
-      padding-bottom: 2px;
+      color: #1D1A16; margin: 0; padding-bottom: 2px;
       background-image: linear-gradient(to bottom, transparent 32px, rgba(22,21,19,0.15) 33px, transparent 34px);
       background-size: 100% 34px;
-      background-position: 0 0;
     }
     .folio-foot {
       display: flex; align-items: center; justify-content: flex-end; gap: 12px;
-      margin-top: 8px; padding-top: 2px;
+      margin-top: 8px;
     }
     .folio-sig {
       font-family: 'Dancing Script', cursive;
@@ -919,19 +954,13 @@
     .folio-stamp {
       display: inline-block; padding: 3px 8px;
       border: 1.5px solid var(--crimson);
-      outline: 1px solid var(--crimson);
-      outline-offset: 1.5px;
-      border-radius: 2px;
-      color: var(--crimson); font-size: 8.5px; font-weight: 800;
-      letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25;
-      text-align: center; transform: rotate(-5deg);
-      background: rgba(158,27,27,0.03);
+      outline: 1px solid var(--crimson); outline-offset: 1.5px;
+      border-radius: 2px; color: var(--crimson);
+      font-size: 8.5px; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; line-height: 1.25; text-align: center;
+      transform: rotate(-5deg); background: rgba(158,27,27,0.03);
     }
-    .folio-divider {
-      display: flex; justify-content: center; align-items: center;
-      margin: 6px 0 4px;
-    }
-
+    .folio-divider { display: flex; justify-content: center; align-items: center; margin: 6px 0 4px; }
     /* === TEASER MODAL & INTERACTIVE SHELF === */
     .shelf-card { cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease; }
     .shelf-card:active { transform: scale(0.98); }
@@ -1197,53 +1226,61 @@
         </div>
       </div>
 
-      <!-- Sổ Lưu Bút Kiểu 4: Sổ Bút Tích Cổ Điển -->
+      <!-- Sổ Lưu Bút Kiểu 4 (Mẫu B): Chia Cột Báo Giấy -->
       <div class="guestbook folio-book">
+        <div class="folio-top-rule" aria-hidden="true"></div>
         <div class="folio-top">
           <div class="folio-top-titles">
             <h3>Bút Tích<br>Ngày Vui</h3>
-            <span>Sổ Lưu Bút Cổ Điển · Tự Động Lưu</span>
+            <span>Lưu Bút Kỷ Niệm</span>
           </div>
-          <svg class="quill-hero" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="featherGrad" x1="25" y1="68" x2="86" y2="8" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#6F1010"/>
-                <stop offset="55%" stop-color="#9E1B1B"/>
-                <stop offset="100%" stop-color="#C83E3E"/>
-              </linearGradient>
-              <linearGradient id="goldShaft" x1="16" y1="80" x2="80" y2="14" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#8A6623"/>
-                <stop offset="50%" stop-color="#DFB968"/>
-                <stop offset="100%" stop-color="#F6E3B4"/>
-              </linearGradient>
-            </defs>
-            <!-- Flourish ink line from nib -->
-            <path d="M6 82C13 78 19 85 27 81C33 78 39 77 45 79" stroke="#7A1212" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
-            <!-- Feather body with natural notches -->
-            <path d="M84 10C72 11 58 18 47 30L51 33L42 36C35 45 29 55 25 65L33 63C45 58 57 50 67 39L62 37L71 32C78 24 82 16 84 10Z" fill="url(#featherGrad)"/>
-            <!-- Feather barb highlight lines -->
-            <path d="M46 42L56 38M38 52L51 47M54 31L66 26M64 21L75 18" stroke="#F6E3B4" stroke-width="0.9" stroke-opacity="0.45" stroke-linecap="round"/>
-            <!-- Central golden shaft -->
-            <path d="M22 69C39 51 60 30 84 10" stroke="url(#goldShaft)" stroke-width="2.2" stroke-linecap="round"/>
-            <!-- Metallic nib -->
-            <path d="M25 65L13 80L29 69L25 65Z" fill="#C99E4E" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"/>
-            <line x1="13" y1="80" x2="22" y2="70" stroke="#4D350A" stroke-width="0.9"/>
-            <circle cx="21.5" cy="70.5" r="1.2" fill="#4D350A"/>
-          </svg>
+          <div class="folio-vsep" aria-hidden="true"></div>
+          <div class="folio-quill-box">
+            <svg class="quill-hero" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="featherGrad" x1="25" y1="68" x2="86" y2="8" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6F1010"/>
+                  <stop offset="55%" stop-color="#9E1B1B"/>
+                  <stop offset="100%" stop-color="#C83E3E"/>
+                </linearGradient>
+                <linearGradient id="goldShaft" x1="16" y1="80" x2="80" y2="14" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8A6623"/>
+                  <stop offset="50%" stop-color="#DFB968"/>
+                  <stop offset="100%" stop-color="#F6E3B4"/>
+                </linearGradient>
+              </defs>
+              <path d="M6 82C13 78 19 85 27 81C33 78 39 77 45 79" stroke="#7A1212" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+              <path d="M84 10C72 11 58 18 47 30L51 33L42 36C35 45 29 55 25 65L33 63C45 58 57 50 67 39L62 37L71 32C78 24 82 16 84 10Z" fill="url(#featherGrad)"/>
+              <path d="M46 42L56 38M38 52L51 47M54 31L66 26M64 21L75 18" stroke="#F6E3B4" stroke-width="0.9" stroke-opacity="0.45" stroke-linecap="round"/>
+              <path d="M22 69C39 51 60 30 84 10" stroke="url(#goldShaft)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M25 65L13 80L29 69L25 65Z" fill="#C99E4E" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"/>
+              <line x1="13" y1="80" x2="22" y2="70" stroke="#4D350A" stroke-width="0.9"/>
+              <circle cx="21.5" cy="70.5" r="1.2" fill="#4D350A"/>
+            </svg>
+          </div>
         </div>
+
+        <div class="folio-subbar">Số Đặc Biệt · Ngày Chung Đôi</div>
 
         <div class="folio-form">
-          <input id="gb-name" class="gb-input" type="text" placeholder="Tên của bạn (VD: Cô Ba, Chú Tư, Minh Tuấn...)" />
-          <input id="gb-msg" class="gb-input" type="text" placeholder="Viết lời chúc gửi Gia Huy &amp; Dương Liễu..." />
-          <button type="button" class="btn-ink" onclick="addWish()">Ký Bút Tích Lên Báo</button>
+          <div>
+            <label class="folio-label" for="gb-name">Họ và tên</label>
+            <input id="gb-name" class="gb-input" type="text" placeholder="Cô Ba, Chú Tư, Minh Tuấn..." />
+          </div>
+          <div>
+            <label class="folio-label" for="gb-msg">Lời chúc của bạn</label>
+            <textarea id="gb-msg" class="gb-textarea" rows="3" placeholder="Viết lời chúc gửi Gia Huy &amp; Dương Liễu..."></textarea>
+          </div>
+          <button type="button" class="btn-crimson" onclick="addWish()">Gửi Lời Chúc</button>
         </div>
 
+        <div class="folio-list-head">Lời Chúc Gần Đây</div>
         <div class="folio-ledger">
           <div id="wish-list"></div>
         </div>
       </div>
 
-      <!-- Vé Kỷ Niệm -->      <!-- Vé Kỷ Niệm -->
+      <!-- Vé Kỷ Niệm -->      <!-- Vé Kỷ Niệm -->      <!-- Vé Kỷ Niệm -->
       <div class="ticket">
         <div>
           <div class="ticket-kicker">Vé Kỷ Niệm &amp; Báo Hỷ // Keepsake Pass</div>
