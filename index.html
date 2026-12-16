@@ -856,56 +856,136 @@
     }
 
 
-    /* === KIỂU 4: SỔ BÚT TÍCH CỔ ĐIỂN === */
-    .folio-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 14px;
+    /* === KIỂU 4: SỔ BÚT TÍCH CỔ ĐIỂN (MUSEUM EDITION) === */
+    .guestbook.folio-book {
+      background: #FAF6EC;
+      border: 1.5px solid var(--ink);
+      padding: 24px 18px 20px;
+      box-shadow: inset 0 0 0 4px #FAF6EC, inset 0 0 0 5px rgba(22,21,19,0.16);
+      position: relative;
     }
-    .folio-title-wrap h3 { margin: 0; font-size: 22px; letter-spacing: 0.02em; }
-    .folio-title-wrap span {
-      display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--crimson); font-weight: 700; margin-top: 2px;
+    .folio-top {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; padding-bottom: 14px; margin-bottom: 16px;
+      border-bottom: 1.5px solid rgba(22,21,19,0.22);
+      position: relative;
     }
-    .quill-svg { width: 46px; height: 46px; flex-shrink: 0; }
+    .folio-top-titles { text-align: center; }
+    .folio-top-titles h3 {
+      font-family: var(--serif); font-size: 27px; font-weight: 700;
+      line-height: 1.08; letter-spacing: 0.03em; margin: 0; color: var(--ink);
+      text-transform: uppercase;
+    }
+    .folio-top-titles span {
+      display: block; font-size: 10.5px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--crimson); font-weight: 700; margin-top: 6px;
+    }
+    .quill-hero {
+      width: 68px; height: 68px; flex-shrink: 0; margin-left: -4px;
+      filter: drop-shadow(0 3px 5px rgba(158,27,27,0.18));
+    }
+    .folio-form {
+      display: flex; flex-direction: column; gap: 8px;
+      padding-bottom: 16px; margin-bottom: 6px;
+      border-bottom: 1px dashed rgba(22,21,19,0.22);
+    }
+    .folio-form .gb-input {
+      background: rgba(255,253,248,0.85); border: 1px solid rgba(22,21,19,0.25);
+      padding: 10px 12px; font-size: 14px; border-radius: 2px;
+    }
     .folio-ledger {
-      margin-top: 16px; padding: 14px 14px 6px;
-      background: #FAF6EC; border: 1px solid rgba(22,21,19,0.22);
-      box-shadow: inset 0 0 18px rgba(139,109,62,0.06);
+      padding: 6px 2px 4px;
     }
     .folio-entry {
-      padding: 12px 4px 14px;
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 31px,
-        rgba(22,21,19,0.11) 31px,
-        rgba(22,21,19,0.11) 32px
-      );
+      padding: 10px 4px 12px;
     }
     .folio-msg {
       font-family: 'Dancing Script', 'Playfair Display', cursive;
-      font-size: 21px; font-weight: 600; line-height: 32px;
-      color: #1D1A16; margin: 0 0 8px;
+      font-size: 21px; font-weight: 600; line-height: 34px;
+      color: #1D1A16; margin: 0;
+      padding-bottom: 2px;
+      background-image: linear-gradient(to bottom, transparent 32px, rgba(22,21,19,0.15) 33px, transparent 34px);
+      background-size: 100% 34px;
+      background-position: 0 0;
     }
     .folio-foot {
-      display: flex; align-items: center; justify-content: flex-end; gap: 10px;
-      margin-top: 4px;
+      display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+      margin-top: 8px; padding-top: 2px;
     }
     .folio-sig {
       font-family: 'Dancing Script', cursive;
-      font-size: 19px; font-weight: 700; color: var(--ink);
+      font-size: 20px; font-weight: 700; color: var(--ink);
     }
     .folio-stamp {
-      display: inline-block; padding: 2px 7px;
-      border: 1.5px solid var(--crimson); border-radius: 3px;
-      color: var(--crimson); font-size: 9px; font-weight: 800;
-      letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2;
-      text-align: center; transform: rotate(-4deg);
-      background: rgba(158,27,27,0.04);
+      display: inline-block; padding: 3px 8px;
+      border: 1.5px solid var(--crimson);
+      outline: 1px solid var(--crimson);
+      outline-offset: 1.5px;
+      border-radius: 2px;
+      color: var(--crimson); font-size: 8.5px; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25;
+      text-align: center; transform: rotate(-5deg);
+      background: rgba(158,27,27,0.03);
     }
     .folio-divider {
-      text-align: center; color: var(--crimson); font-size: 13px;
-      letter-spacing: 6px; margin: 4px 0 6px; opacity: 0.72;
+      display: flex; justify-content: center; align-items: center;
+      margin: 6px 0 4px;
+    }
+
+    /* === TEASER MODAL & INTERACTIVE SHELF === */
+    .shelf-card { cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .shelf-card:active { transform: scale(0.98); }
+    .shelf-card.upcoming {
+      border: 1.5px dashed rgba(158,27,27,0.45);
+      background: #FAF6EC; opacity: 1;
+    }
+    .shelf-placeholder {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(22,21,19,0.025),
+        rgba(22,21,19,0.025) 8px,
+        rgba(158,27,27,0.03) 8px,
+        rgba(158,27,27,0.03) 16px
+      );
+    }
+    .teaser-modal {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(22,21,19,0.68);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .teaser-modal.open { display: flex; }
+    .teaser-card {
+      width: 100%; max-width: 390px;
+      background: #FAF6EC; border: 2px solid var(--ink);
+      box-shadow: inset 0 0 0 5px #FAF6EC, inset 0 0 0 6px rgba(22,21,19,0.22), 0 18px 40px rgba(0,0,0,0.35);
+      padding: 26px 22px 22px; text-align: center; position: relative;
+      animation: popIn 0.22s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .teaser-seal { width: 54px; height: 54px; margin: 0 auto 10px; display: block; }
+    .teaser-badge {
+      display: inline-block; background: var(--crimson); color: #FFFDF8;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .teaser-card h3 {
+      font-family: var(--serif); font-size: 22px; line-height: 1.2;
+      margin: 0 0 10px; color: var(--ink);
+    }
+    .teaser-card p {
+      font-size: 13.5px; line-height: 1.65; color: var(--ink-soft);
+      margin: 0 0 18px;
+    }
+    .teaser-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .teaser-btn-close {
+      background: transparent; color: var(--ink); border: 1.5px solid var(--ink);
+      padding: 10px 16px; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
     }
 
   </style>
@@ -1095,48 +1175,75 @@
       <div class="shelf-box">
         <div class="milestone-title" style="margin-bottom:4px;">Tủ Báo Gia Đình · Ấn Bản Đặc Biệt</div>
         <div class="shelf-grid">
-          <div class="shelf-card">
+          <div class="shelf-card" onclick="document.getElementById('trang-nhat').scrollIntoView({behavior:'smooth'})">
             <img id="shelf-photo-1" class="shelf-thumb" alt="Số 01 Đính Hôn" />
-            <span class="shelf-tag">Đang mở</span>
+            <span class="shelf-tag">Đang xem</span>
             <div class="shelf-name">Số 01 · Lễ Đính Hôn</div>
             <div class="shelf-date">29.11.2026 · 34 khoảnh khắc</div>
           </div>
-          <div class="shelf-card upcoming">
+          <div class="shelf-card upcoming" onclick="openTeaserModal()">
             <div class="shelf-placeholder">
-              <strong style="color:var(--ink);margin-bottom:4px;">SẮP PHÁT HÀNH</strong>
-              <span>Clip Highlight &amp; Ảnh Cưới</span>
+              <svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="margin-bottom:6px;" aria-hidden="true">
+                <circle cx="18" cy="18" r="15" fill="#9E1B1B" fill-opacity="0.14" stroke="#9E1B1B" stroke-width="1.5"/>
+                <path d="M18 23.5C18 23.5 12 19.5 12 15.5C12 13.6 13.5 12 15.4 12C16.6 12 17.6 12.6 18 13.5C18.4 12.6 19.4 12 20.6 12C22.5 12 24 13.6 24 15.5C24 19.5 18 23.5 18 23.5Z" fill="#9E1B1B"/>
+              </svg>
+              <strong style="color:var(--crimson);font-size:10.5px;letter-spacing:0.1em;">CÒN TIẾP · SẮP PHÁT HÀNH</strong>
+              <span style="margin-top:3px;">Bấm để xem trước →</span>
             </div>
-            <span class="shelf-tag">Hẹn 27.12.2026</span>
+            <span class="shelf-tag" style="background:var(--crimson);color:#FFFDF8;">Hẹn 27.12.2026</span>
             <div class="shelf-name">Số 02 · Happy Ending</div>
-            <div class="shelf-date">Lễ Tân Hôn &amp; Hộp Thời Gian</div>
+            <div class="shelf-date">Clip Highlight &amp; Hộp Thời Gian</div>
           </div>
         </div>
       </div>
 
       <!-- Sổ Lưu Bút Kiểu 4: Sổ Bút Tích Cổ Điển -->
-      <div class="guestbook">
-        <div class="folio-header">
-          <div class="folio-title-wrap">
-            <h3 class="serif">Bút Tích Ngày Vui</h3>
-            <span>Sổ Lưu Bút Cổ Điển · Tự Động Lưu Vĩnh Viễn</span>
+      <div class="guestbook folio-book">
+        <div class="folio-top">
+          <div class="folio-top-titles">
+            <h3>Bút Tích<br>Ngày Vui</h3>
+            <span>Sổ Lưu Bút Cổ Điển · Tự Động Lưu</span>
           </div>
-          <svg class="quill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M54 8C42 10 30 20 22 34L14 52L18 54L27 40C37 36 48 25 54 8Z" fill="#9E1B1B" fill-opacity="0.16" stroke="#9E1B1B" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M54 8C42 22 30 34 14 52" stroke="#C99E4E" stroke-width="2" stroke-linecap="round"/>
-            <path d="M10 56C14 55 20 55 26 57" stroke="#161513" stroke-width="1.6" stroke-linecap="round"/>
+          <svg class="quill-hero" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="featherGrad" x1="25" y1="68" x2="86" y2="8" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6F1010"/>
+                <stop offset="55%" stop-color="#9E1B1B"/>
+                <stop offset="100%" stop-color="#C83E3E"/>
+              </linearGradient>
+              <linearGradient id="goldShaft" x1="16" y1="80" x2="80" y2="14" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8A6623"/>
+                <stop offset="50%" stop-color="#DFB968"/>
+                <stop offset="100%" stop-color="#F6E3B4"/>
+              </linearGradient>
+            </defs>
+            <!-- Flourish ink line from nib -->
+            <path d="M6 82C13 78 19 85 27 81C33 78 39 77 45 79" stroke="#7A1212" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+            <!-- Feather body with natural notches -->
+            <path d="M84 10C72 11 58 18 47 30L51 33L42 36C35 45 29 55 25 65L33 63C45 58 57 50 67 39L62 37L71 32C78 24 82 16 84 10Z" fill="url(#featherGrad)"/>
+            <!-- Feather barb highlight lines -->
+            <path d="M46 42L56 38M38 52L51 47M54 31L66 26M64 21L75 18" stroke="#F6E3B4" stroke-width="0.9" stroke-opacity="0.45" stroke-linecap="round"/>
+            <!-- Central golden shaft -->
+            <path d="M22 69C39 51 60 30 84 10" stroke="url(#goldShaft)" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Metallic nib -->
+            <path d="M25 65L13 80L29 69L25 65Z" fill="#C99E4E" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"/>
+            <line x1="13" y1="80" x2="22" y2="70" stroke="#4D350A" stroke-width="0.9"/>
+            <circle cx="21.5" cy="70.5" r="1.2" fill="#4D350A"/>
           </svg>
         </div>
-        <div class="gb-row">
-          <input id="gb-name" class="gb-input" type="text" placeholder="Tên của bạn (VD: Cô Ba, Anh Tuấn, Nhóm bạn...)" />
+
+        <div class="folio-form">
+          <input id="gb-name" class="gb-input" type="text" placeholder="Tên của bạn (VD: Cô Ba, Chú Tư, Minh Tuấn...)" />
           <input id="gb-msg" class="gb-input" type="text" placeholder="Viết lời chúc gửi Gia Huy &amp; Dương Liễu..." />
           <button type="button" class="btn-ink" onclick="addWish()">Ký Bút Tích Lên Báo</button>
         </div>
+
         <div class="folio-ledger">
           <div id="wish-list"></div>
         </div>
       </div>
 
-      <!-- Vé Kỷ Niệm -->
+      <!-- Vé Kỷ Niệm -->      <!-- Vé Kỷ Niệm -->
       <div class="ticket">
         <div>
           <div class="ticket-kicker">Vé Kỷ Niệm &amp; Báo Hỷ // Keepsake Pass</div>
@@ -1216,6 +1323,24 @@
     </div>
   </div>
 
+  <div id="teaser-modal" class="teaser-modal" role="dialog" aria-modal="true" aria-label="Ấn Bản Số 02 Sắp Phát Hành" onclick="if(event.target===this) closeTeaserModal()">
+    <div class="teaser-card">
+      <svg class="teaser-seal" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" fill="#9E1B1B"/>
+        <circle cx="32" cy="32" r="22" stroke="#F6E3B4" stroke-width="1.2" stroke-opacity="0.65"/>
+        <path d="M32 41C32 41 21 33.8 21 26.8C21 23.5 23.6 21 26.8 21C28.9 21 30.8 22.1 32 23.8C33.2 22.1 35.1 21 37.2 21C40.4 21 43 23.5 43 26.8C43 33.8 32 41 32 41Z" fill="#FFFDF8"/>
+      </svg>
+      <div class="teaser-badge">Sắp Phát Hành · 27.12.2026</div>
+      <h3>Ấn Bản Số 02<br>Happy Ending</h3>
+      <p>
+        Bộ ảnh Lễ Tân Hôn, Clip Highlight kèm nhạc giao hưởng sang trọng, Xã Luận của <b>Anh Hai</b> và <b>Hộp Thời Gian</b> mở khóa năm 2027 đang chờ ngày lên sóng. Cô chú &amp; bạn bè hãy lưu link để đón xem trọn vẹn nhé!
+      </p>
+      <div class="teaser-actions">
+        <button type="button" class="btn-ink" style="padding:10px 16px;" onclick="downloadCalendar(); closeTeaserModal();">Lưu Lịch 27.12</button>
+        <button type="button" class="teaser-btn-close" onclick="closeTeaserModal()">Đã Rõ</button>
+      </div>
+    </div>
+  </div>
   <div id="toast" class="toast"></div>
 
   <script>
@@ -1437,6 +1562,15 @@
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbygXLtiNLxHhI3ok8Z2pm1hoYJXeQlRL3XRcCdUNfAqjrsCOvOijuckYmgviTgC2_2qAQ/exec';
 
     /* ================= MILESTONES & SHELF INIT ================= */
+
+    function openTeaserModal() {
+      const m = document.getElementById('teaser-modal');
+      if (m) m.classList.add('open');
+    }
+    function closeTeaserModal() {
+      const m = document.getElementById('teaser-modal');
+      if (m) m.classList.remove('open');
+    }
     function renderMilestones() {
       const now = Date.now();
       const milestones = [
@@ -1658,6 +1792,18 @@
     }
 
     function renderWishes() {
+      const flourishSvg = `<div class="folio-divider" aria-hidden="true">
+        <svg width="150" height="20" viewBox="0 0 150 20" fill="none">
+          <path d="M8 10C28 10 38 4 52 10C40 16 28 10 8 10Z" stroke="#9E1B1B" stroke-width="1.1" fill="#9E1B1B" fill-opacity="0.14"/>
+          <path d="M142 10C122 10 112 4 98 10C110 16 122 10 142 10Z" stroke="#9E1B1B" stroke-width="1.1" fill="#9E1B1B" fill-opacity="0.14"/>
+          <path d="M55 10H67M83 10H95" stroke="#9E1B1B" stroke-width="1.1" stroke-linecap="round"/>
+          <circle cx="75" cy="10" r="3.2" fill="#9E1B1B" fill-opacity="0.2" stroke="#9E1B1B" stroke-width="1.1"/>
+          <circle cx="75" cy="5" r="1.4" fill="#9E1B1B"/>
+          <circle cx="75" cy="15" r="1.4" fill="#9E1B1B"/>
+          <circle cx="70" cy="10" r="1.4" fill="#9E1B1B"/>
+          <circle cx="80" cy="10" r="1.4" fill="#9E1B1B"/>
+        </svg>
+      </div>`;
       document.getElementById('wish-list').innerHTML = wishes.map((w, idx) => `
         <div class="folio-entry">
           <p class="folio-msg">“${escapeHtml(w.text)}”</p>
@@ -1665,7 +1811,7 @@
             <span class="folio-sig">— ${escapeHtml(w.name)}</span>
             <span class="folio-stamp">ĐÃ LƯU<br>BÚT TÍCH</span>
           </div>
-        </div>${idx < wishes.length - 1 ? '<div class="folio-divider" aria-hidden="true">❧ ✦ ❧</div>' : ''}
+        </div>${idx < wishes.length - 1 ? flourishSvg : ''}
       `).join('');
     }
 
